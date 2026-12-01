@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok verbunden – Shorts Upload</title>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1b1b1b;background:#fff}
+code{display:block;word-break:break-all;background:#f2f2f2;padding:14px;border-radius:10px;font-size:16px}
+button{font-size:18px;padding:12px 20px;border-radius:10px;border:0;background:#fe2c55;color:#fff;margin-top:12px}</style></head>
+<body>
+<h1>TikTok-Verbindung</h1>
+<p id="msg">Einen Moment…</p>
+<code id="code"></code>
+<button id="copy" style="display:none">Code kopieren</button>
+<p>Füge den Code in GitHub ein: Actions → <b>TikTok Connect</b> → Run workflow → Feld „code“. Der Code ist nur ~10 Minuten gültig.</p>
+<script>
+const q = new URLSearchParams(location.search);
+const c = q.get('code'), e = q.get('error_description') || q.get('error');
+if (c) { document.getElementById('msg').textContent = 'Erfolgreich! Dein Autorisierungscode:';
+  document.getElementById('code').textContent = c; const b = document.getElementById('copy'); b.style.display = 'inline-block';
+  b.onclick = () => navigator.clipboard.writeText(c).then(() => b.textContent = 'Kopiert ✓'); }
+else { document.getElementById('msg').textContent = e ? ('Fehler: ' + e) : 'Kein Code gefunden.'; document.getElementById('code').style.display = 'none'; }
+</script>
+</body></html>
